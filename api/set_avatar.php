@@ -12,6 +12,10 @@ if (empty($_SESSION['user_id'])) {
 }
 
 $userId = (int) $_SESSION['user_id'];
+if ((int) ($_POST['expected_user_id'] ?? 0) !== $userId) {
+    echo json_encode(['success' => false, 'message' => 'Your account changed in another tab. Reload this page before changing your avatar.']);
+    exit;
+}
 $PRESET_AVATARS = ['piggy', 'coin', 'wallet', 'moneybag', 'sprout'];
 
 $avatar = $_POST['avatar'] ?? '';

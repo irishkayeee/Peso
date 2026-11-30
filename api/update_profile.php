@@ -13,6 +13,10 @@ if (empty($_SESSION['user_id'])) {
 }
 
 $userId = (int) $_SESSION['user_id'];
+if ((int) ($_POST['expected_user_id'] ?? 0) !== $userId) {
+    echo json_encode(['success' => false, 'message' => 'Your account changed in another tab. Reload this page before saving.']);
+    exit;
+}
 $firstName = trim(preg_replace('/\s+/', ' ', $_POST['first_name'] ?? ''));
 $lastName = trim(preg_replace('/\s+/', ' ', $_POST['last_name'] ?? ''));
 $email = trim($_POST['email'] ?? '');

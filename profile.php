@@ -89,7 +89,7 @@ $topbarSubtitle = 'Manage your account information and preferences.';
   }
 </style>
 </head>
-<body class="dash-body">
+<body class="dash-body" data-profile-user-id="<?php echo $userId; ?>">
 
 <div class="dash-wrapper">
   <?php include __DIR__ . '/includes/sidebar.php'; ?>
@@ -124,6 +124,7 @@ $topbarSubtitle = 'Manage your account information and preferences.';
           <div class="auth-alert auth-alert-danger mb-3" id="profileError" hidden></div>
 
           <form class="auth-form" id="profileForm" novalidate>
+            <input type="hidden" name="expected_user_id" value="<?php echo $userId; ?>">
             <?php
               // Stored as one full_name; last word is treated as the last name.
               $nameParts = preg_split('/\s+/', trim($user['full_name']));

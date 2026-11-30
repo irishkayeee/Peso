@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
+  var expectedUserId = document.body.getAttribute('data-profile-user-id') || '';
 
   function handleForm(formId, url, errorId, btnId, successTitle, onSuccess) {
     var form = document.getElementById(formId);
@@ -81,6 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.addEventListener('click', function () {
         var formData = new FormData();
         formData.append('avatar', btn.getAttribute('data-avatar'));
+        formData.append('expected_user_id', expectedUserId);
         if (avatarModalError) avatarModalError.hidden = true;
         btn.disabled = true;
 
@@ -130,6 +132,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var formData = new FormData();
       formData.append('avatar', file);
+      formData.append('expected_user_id', expectedUserId);
 
       fetch('api/upload_avatar.php', { method: 'POST', body: formData })
         .then(function (res) { return res.json(); })
