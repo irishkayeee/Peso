@@ -7,7 +7,9 @@
 session_start();
 require_once __DIR__ . '/config/db.php';
 
-if (!empty($_SESSION['user_id'])) {
+// An existing session should skip the login page on a normal visit, but a
+// submitted login must still be checked so another account can sign in here.
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !empty($_SESSION['user_id'])) {
     header('Location: dashboard.php');
     exit;
 }
@@ -73,6 +75,9 @@ if ($email === '' && $password === '') {
                 }
                 $pdo->commit();
 
+                // Start the authenticated session cleanly so no account-specific
+                // state from a previous user remains after switching accounts.
+                $_SESSION = [];
                 session_regenerate_id(true);
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['full_name'] = $user['full_name'];
